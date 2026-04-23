@@ -1,0 +1,184 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f4ff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+.header .emoji { font-size: 3rem; display: block; margin-bottom: 8px; }
+.header h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 2rem;
+    color: #2c3e7a;
+    font-weight: 800;
+}
+.header p { color: #8892b0; margin-top: 4px; font-size: 0.9rem; }
+
+/* CARD */
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 24px rgba(44, 62, 122, 0.08);
+    margin-bottom: 24px;
+}
+
+/* FORM */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+@media (max-width: 480px) { .form-grid { grid-template-columns: 1fr; } }
+
+label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5a6491;
+    margin-bottom: 6px;
+}
+input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e8ecf8;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #2c3e7a;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #f8faff;
+}
+input:focus { border-color: #4f6ef7; background: #fff; }
+input::placeholder { color: #b0bae8; }
+
+.btn-add {
+    width: 100%;
+    padding: 12px;
+    background: #4f6ef7;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+.btn-add:hover { background: #3a56e0; }
+.btn-add:active { transform: scale(0.98); }
+
+/* TABLE CARD */
+.table-card {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 24px rgba(44, 62, 122, 0.08);
+    overflow: hidden;
+}
+.table-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #f0f4ff;
+}
+.table-header h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #2c3e7a;
+}
+.badge {
+    background: #eef1ff;
+    color: #4f6ef7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+thead th {
+    padding: 10px 20px;
+    text-align: left;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8892b0;
+    background: #f8faff;
+    font-weight: 600;
+}
+tbody tr {
+    border-top: 1px solid #f0f4ff;
+    transition: background 0.15s;
+    animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+tbody tr:hover { background: #f8faff; }
+tbody td { padding: 13px 20px; font-size: 0.93rem; }
+td.num { color: #b0bae8; font-weight: 700; width: 40px; }
+td.title { color: #2c3e7a; font-weight: 600; }
+td.author { color: #8892b0; }
+td.del { width: 70px; text-align: center; }
+
+.btn-del {
+    background: #fff0f0;
+    border: none;
+    color: #e05555;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+}
+.btn-del:hover { background: #ffe0e0; }
+
+/* EMPTY */
+.empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #b0bae8;
+}
+.empty span { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+
+/* TOAST */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: #2c3e7a;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 99;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }

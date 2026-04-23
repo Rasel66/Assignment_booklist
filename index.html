@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+    <h1>Book Collection</h1>
+  </div>
+ 
+  <div class="card">
+    <div class="form-grid">
+      <div>
+        <label>Book Title</label>
+        <input id="bookTitle" type="text" placeholder="Enter title..." />
+      </div>
+      <div>
+        <label>Author Name</label>
+        <input id="authorName" type="text" placeholder="Enter author name..." />
+      </div>
+    </div>
+    <button class="btn-add" onclick="addBook()">+ Save Book</button>
+  </div>
+ 
+
+  <div class="table-card">
+    <div class="table-header">
+      <h2>Book List</h2>
+      <span class="badge" id="bookCount">0 books</span>
+    </div>
+ 
+    <div id="emptyState" class="empty">
+      <p>No books added yet</p>
+    </div>
+ 
+    <table id="bookTable" style="display:none;">
+      <thead>
+        <tr>
+          <th>SL</th>
+          <th>Book Title</th>
+          <th>Author</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="bookTableBody"></tbody>
+    </table>
+  </div>
+ 
+  <div class="toast" id="toast"></div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
